@@ -25,3 +25,15 @@ variable "environment" {
     description = "prd environment"
     default = "prd"
 }
+
+variable "db_username" {
+    type = string
+    description = "prd database username"
+    sensitive = true
+}
+
+variable "db_password" {
+    type = string
+    description = "prd database password"
+    sensitive = true
+}
