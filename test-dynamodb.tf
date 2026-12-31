@@ -4,7 +4,7 @@ resource "aws_dynamodb_table" "test_dynamodb_table" {
   hash_key       = "test_table"
 
   attribute {
-    name = "id"
+    name = "test_table"
     type = "S"
   }
 
