@@ -1,20 +1,20 @@
-resource "aws_key_pair" "dev_key_pair" {
-    key_name = "dev-key-pair"
+resource "aws_key_pair" "test_key_pair" {
+    key_name = "test-key-pair"
     public_key = file("D:/infra-app/terr-ssh-key.pub")
 }
 
-resource "aws_vpc_default" "dev_vpc" {
+resource "aws_default_vpc" "test_vpc" {
     tags = {
-        Name = "dev-vpc"
+        Name = "test-vpc"
     }
 }
 
-resource "aws_security_group" "dev_security_group" {
-    vpc_id =aws_vpc_default.dev_vpc.id
-    name = "dev-security-group"
-    description = "Security group for dev EC2 instance"
+resource "aws_security_group" "test_security_group" {
+    vpc_id =aws_default_vpc.dev_vpc.id
+    name = "test-security-group"
+    description = "Security group for test EC2 instance"
     tags ={
-        Environment = "dev"
+        Environment = "test"
     }
     ingress {
         from_port =22
@@ -35,15 +35,15 @@ resource "aws_security_group" "dev_security_group" {
     }
 }
 
-resource "aws_instance" "dev_ec2_instance" {
+resource "aws_instance" "test_ec2_instance" {
     ami = var.ami_id
     instance_type = var.instance_type
-    key_name = aws_key_pair.dev_key_pair.key_name
-    security_groups = [aws_security_group.dev_security_group.name]
+    key_name = aws_key_pair.test_key_pair.key_name
+    security_groups = [aws_security_group.test_security_group.name]
 
     tags = {
-        Name = "dev-ec2-instance"
-        Environment = "dev"
+        Name = "test-ec2-instance"
+        Environment = "test"
     }
     root_block_device {
         volume_size = 8
