@@ -37,7 +37,7 @@ resource "aws_security_group" "dev_security_group" {
 
 resource "aws_instance" "dev_ec2_instance" {
     ami = var.ami_id
-    instance_type = var.instance_type
+    instance_type = t3.micro
     key_name = aws_key_pair.dev_key_pair.key_name
     security_groups = [aws_security_group.dev_security_group.name]
 
