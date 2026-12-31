@@ -3,14 +3,14 @@ resource "aws_key_pair" "dev_key_pair" {
     public_key = file("D:/infra-app/terr-ssh-key.pub")
 }
 
-resource "aws_vpc_default" "dev_vpc" {
+resource "aws_default_vpc" "dev_vpc" {
     tags = {
         Name = "dev-vpc"
     }
 }
 
 resource "aws_security_group" "dev_security_group" {
-    vpc_id =aws_vpc_default.dev_vpc.id
+    vpc_id =aws_default_vpc.dev_vpc.id
     name = "dev-security-group"
     description = "Security group for dev EC2 instance"
     tags ={
@@ -37,7 +37,7 @@ resource "aws_security_group" "dev_security_group" {
 
 resource "aws_instance" "dev_ec2_instance" {
     ami = var.ami_id
-    instance_type = t3.micro
+    instance_type = "t3.micro"
     key_name = aws_key_pair.dev_key_pair.key_name
     security_groups = [aws_security_group.dev_security_group.name]
 
