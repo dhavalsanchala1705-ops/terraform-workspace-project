@@ -10,7 +10,7 @@ resource "aws_default_vpc" "test_vpc" {
 }
 
 resource "aws_security_group" "test_security_group" {
-    vpc_id =aws_default_vpc.dev_vpc.id
+    vpc_id =aws_default_vpc.test_vpc.id
     name = "test-security-group"
     description = "Security group for test EC2 instance"
     tags ={
